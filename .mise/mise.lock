@@ -57,9 +57,9 @@ checksum = "sha256:2b799377704ef12db39bd254995d5c348c9cc8d86562ca817724390e56c38
 url = "https://dl.google.com/go/go1.27.4.darwin-amd64.tar.gz"
 
 [[tools."go:golang.org/x/vuln/cmd/govulncheck"]]
-version = "1.10.0"
+version = "1.11.0"
 backend = "go:golang.org/x/vuln/cmd/govulncheck"
-specifiers = ["v1.10.0"]
+specifiers = ["v1.11.0"]
 
 [[tools.golangci-lint]]
 version = "2.15.0"
