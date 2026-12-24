@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.11.1](https://github.com/haraldkoch/tplink-plug-exporter/compare/0.11.0...0.11.1) (2026-12-24)
+
+
+### Miscellaneous Chores
+
+* **github-action:** update action actions/create-github-app-token (v3.4.0 → v3.5.0) ([#203](https://github.com/haraldkoch/tplink-plug-exporter/issues/203)) ([ffaae03](https://github.com/haraldkoch/tplink-plug-exporter/commit/ffaae0343b877463663b3df0caa15790ad0f615f))
+* **github-action:** update action crazy-max/ghaction-upx (v4.0.0 → v4.1.0) ([#186](https://github.com/haraldkoch/tplink-plug-exporter/issues/186)) ([c3fdff9](https://github.com/haraldkoch/tplink-plug-exporter/commit/c3fdff9f25c5a33446fbfca211742d3a611e40c2))
+* **github-action:** update action docker/github-builder (v1.21.0 → v1.22.0) ([#201](https://github.com/haraldkoch/tplink-plug-exporter/issues/201)) ([b873062](https://github.com/haraldkoch/tplink-plug-exporter/commit/b8730625a578731e0e12ad9bfe43710e37709fd8))
+* **github-action:** update action googleapis/release-please-action (v5.0.0 → v5.0.1) ([#192](https://github.com/haraldkoch/tplink-plug-exporter/issues/192)) ([ed5de2e](https://github.com/haraldkoch/tplink-plug-exporter/commit/ed5de2e6546aa243eaf17cf421055bdda97eae82))
+* **github-action:** update action googleapis/release-please-action (v5.0.1 → v5.0.2) ([#194](https://github.com/haraldkoch/tplink-plug-exporter/issues/194)) ([306a351](https://github.com/haraldkoch/tplink-plug-exporter/commit/306a3517f6f8c42c609c72230c02be1df7cf0ec5))
+* **github-action:** update action googleapis/release-please-action (v5.0.2 → v5.0.3) ([#199](https://github.com/haraldkoch/tplink-plug-exporter/issues/199)) ([63b443a](https://github.com/haraldkoch/tplink-plug-exporter/commit/63b443a6c07cc84a15dc991630c61f098e1cf64c))
+* **github-action:** update action googleapis/release-please-action (v5.0.3 → v5.0.4) ([#204](https://github.com/haraldkoch/tplink-plug-exporter/issues/204)) ([215e5b0](https://github.com/haraldkoch/tplink-plug-exporter/commit/215e5b0f698c8daba7bb8f5b92bd570368b80e5f))
+* **github-action:** update action jdx/mise-action (v5.5.0 → v5.6.0) ([#190](https://github.com/haraldkoch/tplink-plug-exporter/issues/190)) ([f0eb567](https://github.com/haraldkoch/tplink-plug-exporter/commit/f0eb5675245324649cf4393f55f0d533d8ec831b))
+* **github-action:** update action jdx/mise-action (v5.6.0 → v5.6.1) ([#196](https://github.com/haraldkoch/tplink-plug-exporter/issues/196)) ([4d03597](https://github.com/haraldkoch/tplink-plug-exporter/commit/4d03597803c466c399a4b5212ed0f1e0b9fd7aec))
+* **github-action:** update action jdx/mise-action (v5.6.1 → v5.6.2) ([#200](https://github.com/haraldkoch/tplink-plug-exporter/issues/200)) ([19fad92](https://github.com/haraldkoch/tplink-plug-exporter/commit/19fad92786910be376e160d9223efd2606516a1f))
+* **mise:** update tool github:oxc-project/oxc (0.81.0 → 0.82.0) ([#187](https://github.com/haraldkoch/tplink-plug-exporter/issues/187)) ([bdbd531](https://github.com/haraldkoch/tplink-plug-exporter/commit/bdbd53175a7050d787b7c82f16ac4b85eb935dc1))
+* **mise:** update tool github:oxc-project/oxc (0.82.0 → 0.83.0) ([#198](https://github.com/haraldkoch/tplink-plug-exporter/issues/198)) ([4adba8e](https://github.com/haraldkoch/tplink-plug-exporter/commit/4adba8e14af6dbc8510e84c7f7f4422cf0d0f7c6))
+* **mise:** update tool github:oxc-project/oxc (0.83.0 → 0.84.0) ([#205](https://github.com/haraldkoch/tplink-plug-exporter/issues/205)) ([f81d162](https://github.com/haraldkoch/tplink-plug-exporter/commit/f81d162769a51e8d8f1537ea43126efb3670d3e9))
+* **mise:** update tool go (1.27.4 → 1.27.5) ([#191](https://github.com/haraldkoch/tplink-plug-exporter/issues/191)) ([bdc9be6](https://github.com/haraldkoch/tplink-plug-exporter/commit/bdc9be64051c44cc8501135f97898b4176fe605a))
+* **mise:** update tool go:golang.org/x/vuln/cmd/govulncheck (1.10.0 → v1.11.0) ([#188](https://github.com/haraldkoch/tplink-plug-exporter/issues/188)) ([4e35fa3](https://github.com/haraldkoch/tplink-plug-exporter/commit/4e35fa39e8c584db71b70f72b87543b497be8f2c))
+* **mise:** update tool golangci-lint (2.15.0 → 2.16.0) ([#193](https://github.com/haraldkoch/tplink-plug-exporter/issues/193)) ([251d2d1](https://github.com/haraldkoch/tplink-plug-exporter/commit/251d2d19dfce82ec38107f74712c3f9bc7365512))
+* **mise:** update tool lefthook (2.2.4 → 2.3.1) ([#184](https://github.com/haraldkoch/tplink-plug-exporter/issues/184)) ([7f7dd84](https://github.com/haraldkoch/tplink-plug-exporter/commit/7f7dd84259d36933909f88ade15277755d0b0e6b))
+* **mise:** update tool lefthook (2.3.1 → 2.3.2) ([#189](https://github.com/haraldkoch/tplink-plug-exporter/issues/189)) ([920be3f](https://github.com/haraldkoch/tplink-plug-exporter/commit/920be3f6e8e296f26eee313b752e7cfde8df0a99))
+* **mise:** update tool lefthook (2.3.2 → 2.3.3) ([#197](https://github.com/haraldkoch/tplink-plug-exporter/issues/197)) ([c37ec0b](https://github.com/haraldkoch/tplink-plug-exporter/commit/c37ec0b26171d487e4a8264630d4a2e4368dadf7))
+* **mise:** update tool syft (1.57.2 → 1.58.0) ([#202](https://github.com/haraldkoch/tplink-plug-exporter/issues/202)) ([66a1a42](https://github.com/haraldkoch/tplink-plug-exporter/commit/66a1a4296c82b7f2ebdc2d0e469ed5d67c433908))
+* **mise:** update tool yq (4.54.3 → 4.55.1) ([#195](https://github.com/haraldkoch/tplink-plug-exporter/issues/195)) ([8b8ec15](https://github.com/haraldkoch/tplink-plug-exporter/commit/8b8ec15183281152fb1b3f9ca05dc88827a9c429))
+
 ## [0.11.0](https://github.com/haraldkoch/tplink-plug-exporter/compare/0.10.0...0.11.0) (2026-12-04)
 
 
