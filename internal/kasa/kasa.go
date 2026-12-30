@@ -1,6 +1,7 @@
 package kasa
 
 import (
+	"encoding/binary"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -34,23 +35,16 @@ func New(c *KasaClientConfig) *KasaClient {
 
 const key = 171
 
-func packInt(in int32) []byte {
-	out := make([]byte, 4)
-	for i := 3; i > 0; i-- {
-		out[i] = byte(in & 0xFF)
-		in >>= 8
-	}
-	return out
-}
+const (
+	// dialTimeout leaves room for DNS and for the kernel to retry a lost SYN,
+	// which typically takes about a second.
+	dialTimeout = 3 * time.Second
+	ioTimeout   = time.Second
 
-func unpackInt(in []byte) int32 {
-	length := 0
-	for i := 0; i < 4; i++ {
-		length <<= 8
-		length += int(in[i])
-	}
-	return int32(length)
-}
+	// maxFrameSize is far above any real response (a few KiB). It stops a bad
+	// length prefix from causing a huge allocation.
+	maxFrameSize = 1 << 20
+)
 
 func encrypt(in []byte) []byte {
 	length := len(in)
@@ -76,66 +70,55 @@ func decrypt(in []byte) []byte {
 	return out
 }
 
-func (c *KasaClient) Request(payload interface{}) ([]byte, error) {
-	conn, err := net.Dial("tcp", c.addr)
-	if err != nil {
-		return nil, err
+// encodeFrame encrypts a payload and prefixes it with its big-endian length.
+func encodeFrame(payload []byte) []byte {
+	frame := binary.BigEndian.AppendUint32(nil, uint32(len(payload)))
+	return append(frame, encrypt(payload)...)
+}
+
+// readFrame reads one length-prefixed message from r and decrypts it. A message
+// can be split across any number of reads; one that ends early is an error.
+func readFrame(r io.Reader) ([]byte, error) {
+	var size uint32
+	if err := binary.Read(r, binary.BigEndian, &size); err != nil {
+		return nil, fmt.Errorf("error reading response length: %w", err)
 	}
-	// the tcp server on smart plug can only handle one connection
-	// at a time, make sure we don't wait too long to block others
-	if err := conn.SetWriteDeadline(time.Now().Add(time.Second)); err != nil {
-		_ = conn.Close()
-		return nil, err
+	if size == 0 || size > maxFrameSize {
+		return nil, fmt.Errorf("invalid response length: %d", size)
 	}
 
+	body := make([]byte, size)
+	if _, err := io.ReadFull(r, body); err != nil {
+		return nil, fmt.Errorf("error reading response body: %w", err)
+	}
+	return decrypt(body), nil
+}
+
+func (c *KasaClient) Request(payload interface{}) ([]byte, error) {
 	jpayload, err := json.Marshal(payload)
 	if err != nil {
-		return nil, fmt.Errorf("error marshaling payload: %v", err)
+		return nil, fmt.Errorf("error marshaling payload: %w", err)
 	}
 
-	_, err = conn.Write(packInt(int32(len(jpayload))))
+	conn, err := net.DialTimeout("tcp", c.addr, dialTimeout)
 	if err != nil {
 		return nil, err
 	}
-	_, err = conn.Write(encrypt(jpayload))
-	if err != nil {
+	defer func() { _ = conn.Close() }()
+
+	// the tcp server on smart plug can only handle one connection
+	// at a time, make sure we don't wait too long to block others
+	if err := conn.SetWriteDeadline(time.Now().Add(ioTimeout)); err != nil {
+		return nil, err
+	}
+	if _, err := conn.Write(encodeFrame(jpayload)); err != nil {
 		return nil, err
 	}
 
-	if err := conn.SetReadDeadline(time.Now().Add(time.Second)); err != nil {
-		_ = conn.Close()
+	if err := conn.SetReadDeadline(time.Now().Add(ioTimeout)); err != nil {
 		return nil, err
 	}
-
-	var buf []byte
-	tmp := make([]byte, 1024)
-
-	read := -1
-	length := 0
-	for read < length {
-		n, err := conn.Read(tmp)
-		if err != nil {
-			if err != io.EOF {
-				return nil, err
-			}
-			break
-		}
-		read += n
-		if length == 0 {
-			length = int(unpackInt(tmp[:4]))
-			tmp = tmp[4:]
-			n -= 4
-		}
-		buf = append(buf, tmp[:n]...)
-
-	}
-	err = conn.Close()
-	if err != nil {
-		return nil, err
-	}
-	buf = decrypt(buf)
-
-	return buf, nil
+	return readFrame(conn)
 }
 
 func (c *KasaClient) RPC(service string, cmd string,
