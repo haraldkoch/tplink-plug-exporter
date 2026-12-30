@@ -11,6 +11,7 @@ docker run -d -p 9233:9233 ghcr.io/haraldkoch/tplink-plug-exporter
 ```
 
 ### Usage
+
 Use the -h flag to see full usage:
 
 ```
@@ -30,15 +31,15 @@ Search for `Kasa` inside grafana or install from https://grafana.com/grafana/das
 ```yaml
 # scrape kasa devices
 scrape_configs:
-  - job_name: 'kasa'
+  - job_name: "kasa"
     static_configs:
-    - targets:
-      # IP of your smart plugs
-      - 192.168.0.233
-      - 192.168.0.234
+      - targets:
+          # IP of your smart plugs
+          - 192.168.0.233
+          - 192.168.0.234
     metrics_path: /scrape
     relabel_configs:
-      - source_labels : [__address__]
+      - source_labels: [__address__]
         target_label: __param_target
       - source_labels: [__param_target]
         target_label: instance
@@ -46,26 +47,28 @@ scrape_configs:
         # IP of the exporter
         replacement: localhost:9233
 
-# scrape kasa_exporter itself
-  - job_name: 'kasa_exporter'
+  # scrape kasa_exporter itself
+  - job_name: "kasa_exporter"
     static_configs:
       - targets:
-        # IP of the exporter
-        - localhost:9233
+          # IP of the exporter
+          - localhost:9233
 ```
 
 ## Docker Build Instructions
 
-Build for both `arm64` and `amd64`:
+`GO_VERSION` is required. These commands use the version pinned in `.mise/config.toml`.
+
+Build for the local platform:
+
 ```
-docker build -t <image-name>:latest-arm64 --platform linux/arm64 --build-arg GOARCH=arm64 .
-docker build -t <image-name>:latest-amd64 --platform linux/amd64 --build-arg GOARCH=amd64 .
+docker build --build-arg GO_VERSION="$(mise config get tools.go)" -t <image-name>:latest .
 ```
 
-Merge them in one manifest:
+Build for both `arm64` and `amd64`, and push them under one tag:
+
 ```
-docker manifest create <image-name>:latest --amend <image-name>:latest-arm64 --amend <image-name>:latest-amd64
-docker manifest push <image-name>:latest
+docker buildx build --platform linux/amd64,linux/arm64 --build-arg GO_VERSION="$(mise config get tools.go)" -t <image-name>:latest --push .
 ```
 
 ## See also
