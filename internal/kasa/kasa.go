@@ -36,7 +36,7 @@ const key = 171
 
 func packInt(in int32) []byte {
 	out := make([]byte, 4)
-	for i := 3; i > 0; i-- {
+	for i := 3; i >= 0; i-- {
 		out[i] = byte(in & 0xFF)
 		in >>= 8
 	}
@@ -76,66 +76,54 @@ func decrypt(in []byte) []byte {
 	return out
 }
 
-func (c *KasaClient) Request(payload interface{}) ([]byte, error) {
-	conn, err := net.Dial("tcp", c.addr)
-	if err != nil {
-		return nil, err
-	}
-	// the tcp server on smart plug can only handle one connection
-	// at a time, make sure we don't wait too long to block others
-	if err := conn.SetWriteDeadline(time.Now().Add(time.Second)); err != nil {
-		_ = conn.Close()
-		return nil, err
-	}
+// maxResponseSize bounds the payload length accepted from a device. Real
+// sysinfo/emeter responses are a few KiB at most; anything far larger means
+// a malformed or misbehaving peer, not a plug.
+const maxResponseSize = 1 << 20
 
+func (c *KasaClient) Request(payload interface{}) ([]byte, error) {
 	jpayload, err := json.Marshal(payload)
 	if err != nil {
 		return nil, fmt.Errorf("error marshaling payload: %v", err)
 	}
 
-	_, err = conn.Write(packInt(int32(len(jpayload))))
+	// the tcp server on smart plug can only handle one connection
+	// at a time, make sure we don't wait too long to block others
+	conn, err := net.DialTimeout("tcp", c.addr, time.Second)
 	if err != nil {
 		return nil, err
 	}
-	_, err = conn.Write(encrypt(jpayload))
-	if err != nil {
+	defer func() { _ = conn.Close() }()
+
+	if err := conn.SetWriteDeadline(time.Now().Add(time.Second)); err != nil {
+		return nil, err
+	}
+	if _, err := conn.Write(append(packInt(int32(len(jpayload))), encrypt(jpayload)...)); err != nil {
 		return nil, err
 	}
 
 	if err := conn.SetReadDeadline(time.Now().Add(time.Second)); err != nil {
-		_ = conn.Close()
 		return nil, err
 	}
 
-	var buf []byte
-	tmp := make([]byte, 1024)
-
-	read := -1
-	length := 0
-	for read < length {
-		n, err := conn.Read(tmp)
-		if err != nil {
-			if err != io.EOF {
-				return nil, err
-			}
-			break
-		}
-		read += n
-		if length == 0 {
-			length = int(unpackInt(tmp[:4]))
-			tmp = tmp[4:]
-			n -= 4
-		}
-		buf = append(buf, tmp[:n]...)
-
+	// TCP is a byte stream: the header and payload may arrive split across
+	// any number of reads, so read exact counts instead of assuming the
+	// first Read returns the whole 4-byte header.
+	header := make([]byte, 4)
+	if _, err := io.ReadFull(conn, header); err != nil {
+		return nil, fmt.Errorf("reading response header: %w", err)
 	}
-	err = conn.Close()
-	if err != nil {
-		return nil, err
+	length := unpackInt(header)
+	if length <= 0 || length > maxResponseSize {
+		return nil, fmt.Errorf("invalid response length %d", length)
 	}
-	buf = decrypt(buf)
 
-	return buf, nil
+	buf := make([]byte, length)
+	if _, err := io.ReadFull(conn, buf); err != nil {
+		return nil, fmt.Errorf("reading response payload: %w", err)
+	}
+
+	return decrypt(buf), nil
 }
 
 func (c *KasaClient) RPC(service string, cmd string,
