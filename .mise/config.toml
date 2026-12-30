@@ -10,7 +10,7 @@ zizmor = "1.33.1"
 
 [tasks.build]
 description = "Build the binary"
-run = "go build ./..."
+run = "go build -o bin/ ./cmd/tplink-plug-exporter"
 
 [tasks.fmt]
 description = "Run go fmt against code"
