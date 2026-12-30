@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.11.3](https://github.com/haraldkoch/tplink-plug-exporter/compare/0.11.2...0.11.3) (2026-12-30)
+
+
+### Bug Fixes
+
+* log build version and commit at startup ([#215](https://github.com/haraldkoch/tplink-plug-exporter/issues/215)) ([f0fb1dc](https://github.com/haraldkoch/tplink-plug-exporter/commit/f0fb1dc3e0d4e1dc425dca1ecedd55108b0e2c79))
+
+
+### Miscellaneous Chores
+
+* **mise:** upgrade lockfile to format version 5 ([#214](https://github.com/haraldkoch/tplink-plug-exporter/issues/214)) ([665f66e](https://github.com/haraldkoch/tplink-plug-exporter/commit/665f66e1799515edf275814c49a8b92468784d21))
+* **mise:** write build task output to bin/ ([#212](https://github.com/haraldkoch/tplink-plug-exporter/issues/212)) ([7a7c140](https://github.com/haraldkoch/tplink-plug-exporter/commit/7a7c1406ad775139b66810bd3abda17e7333fe5e))
+
 ## [0.11.2](https://github.com/haraldkoch/tplink-plug-exporter/compare/0.11.1...0.11.2) (2026-12-30)
 
 
