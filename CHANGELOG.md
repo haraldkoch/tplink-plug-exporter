@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.11.4](https://github.com/haraldkoch/tplink-plug-exporter/compare/0.11.3...v0.11.4) (2026-12-30)
+
+
+### Miscellaneous Chores
+
+* **release:** prefix release tags with v ([#218](https://github.com/haraldkoch/tplink-plug-exporter/issues/218)) ([f656ef2](https://github.com/haraldkoch/tplink-plug-exporter/commit/f656ef2bbb99dfc60bc80dd199ce3a4b4af84631))
+* **release:** use the tag as the version in release binaries ([#216](https://github.com/haraldkoch/tplink-plug-exporter/issues/216)) ([5f6d91e](https://github.com/haraldkoch/tplink-plug-exporter/commit/5f6d91efbf75db717912983db61fb634c45a425f))
+
 ## [0.11.3](https://github.com/haraldkoch/tplink-plug-exporter/compare/0.11.2...0.11.3) (2026-12-30)
 
 
