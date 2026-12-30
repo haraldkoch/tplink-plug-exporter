@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.2](https://github.com/haraldkoch/tplink-plug-exporter/compare/0.11.1...0.11.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* **release:** let GoReleaser upload release binaries ([#210](https://github.com/haraldkoch/tplink-plug-exporter/issues/210)) ([0a58f4d](https://github.com/haraldkoch/tplink-plug-exporter/commit/0a58f4d9dc685d6ff06fcc5a9729162420768e99))
+
 ## [0.11.1](https://github.com/haraldkoch/tplink-plug-exporter/compare/0.11.0...0.11.1) (2026-12-30)
 
 
