@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.11.5](https://github.com/haraldkoch/tplink-plug-exporter/compare/v0.11.4...v0.11.5) (2027-01-02)
+
+
+### Continuous Integration
+
+* build release commits only once ([#221](https://github.com/haraldkoch/tplink-plug-exporter/issues/221)) ([ba18e00](https://github.com/haraldkoch/tplink-plug-exporter/commit/ba18e002c4d3135507c868e6f797f1ce1c19c60c))
+* remove renovate trigger workflow ([#219](https://github.com/haraldkoch/tplink-plug-exporter/issues/219)) ([c8d1c5f](https://github.com/haraldkoch/tplink-plug-exporter/commit/c8d1c5fdfe63f01d4a1e92eed680708a801ba2d9))
+* tighten workflow permissions and pin goreleaser ([#222](https://github.com/haraldkoch/tplink-plug-exporter/issues/222)) ([0dd35f6](https://github.com/haraldkoch/tplink-plug-exporter/commit/0dd35f6b8548fbbcd12c0634128d57d00b581f5e))
+
+
+### Miscellaneous Chores
+
+* **github-action:** update action jdx/mise-action (v5.7.1 → v5.8.0) ([#224](https://github.com/haraldkoch/tplink-plug-exporter/issues/224)) ([f685f97](https://github.com/haraldkoch/tplink-plug-exporter/commit/f685f97ecfe0caec1fefe519e53024c06357a529))
+* **github-action:** update action zizmorcore/zizmor-action (v0.9.2 → v0.10.0) ([#226](https://github.com/haraldkoch/tplink-plug-exporter/issues/226)) ([1bca333](https://github.com/haraldkoch/tplink-plug-exporter/commit/1bca333263dfc082b0b717f640d3b7469cd496c1))
+* **mise:** update tool github:oxc-project/oxc (0.84.0 → 0.85.0) ([#223](https://github.com/haraldkoch/tplink-plug-exporter/issues/223)) ([32c96f1](https://github.com/haraldkoch/tplink-plug-exporter/commit/32c96f11d3ffb2736178979eb8c69ebb0e2d22a6))
+* **mise:** update tool zizmor (1.33.1 → 1.34.0) ([#225](https://github.com/haraldkoch/tplink-plug-exporter/issues/225)) ([65dcb97](https://github.com/haraldkoch/tplink-plug-exporter/commit/65dcb975b16a964643efe7e7ecdcf394a20bcf62))
+
 ## [0.11.4](https://github.com/haraldkoch/tplink-plug-exporter/compare/0.11.3...v0.11.4) (2026-12-30)
 
 
